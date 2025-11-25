@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EmailComposer } from "@/components/email/email-composer";
 import { NotificationContainer, NotificationItem } from "@/components/ui/notification";
+import axios from "axios";
 
 // Mock data - in real app this would come from API
 const mockEmails = [
@@ -177,13 +178,23 @@ export default function EmailsPage() {
     setSelectedEmailForDetails(null);
   };
 
-  const handleReplyEmail = (email: any) => {
+  const handleReplyEmail = async(email: any) => {
     setSelectedEmailForComposer({
       ...email,
       subject: `Re: ${email.subject}`,
       body: `\n\n--- Original Message ---\nFrom: ${email.recipientName} <${email.recipientEmail}>\nSubject: ${email.subject}\n\n${email.body}`
     });
     setShowEmailComposer(true);
+   const response = await axios.post(
+  "http://localhost:4000/email/send",
+  {}, // request body (empty in your example)
+  {
+    withCredentials: true, // <-- required for cookies (JWT)
+  }
+);
+
+console.log(response.data);
+
   };
 
   const handleForwardEmail = (email: any) => {

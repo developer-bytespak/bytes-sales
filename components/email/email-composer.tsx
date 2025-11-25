@@ -111,9 +111,10 @@ export function EmailComposer({ isOpen, onClose, selectedLead, onSend }: EmailCo
       templateId: selectedTemplate?.id,
       leadId: selectedLead?.id
     };
+    alert("agya")
 
-    onSend(emailData);
-    handleClose();
+    // onSend(emailData);
+    // handleClose();
   };
 
   const handleTemplateSelect = (template: EmailTemplate) => {
